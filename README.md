@@ -224,3 +224,30 @@ Alt+1 até Alt+5 faz o mesmo, caso o ambiente capture alguma tecla F.
 ` DexSH // low-level shell `
 
 </div>
+
+## [11] Continuação
+
+O DexSH nasceu como cenário e virou workspace de verdade. A v0.1 entrega
+boot simulado, layout de três colunas com o shell no centro, telemetria
+com rede, painel GIT descendo em loop misturando repositórios reais e
+cenográficos, code stream com 18 repositórios inventados, relógio
+gigante, prompt neon com branch e exit code, atalhos F1 a F5 e o
+atalho `rodar` pra subir tudo com um comando.
+
+Próximas ideias, sem promessa de prazo:
+
+- Temas de cor além do neon atual
+- Busca universal de repositórios fora da pasta configurada
+- Layout configurável pelo `settings.sh`
+- Teste de instalação numa máquina limpa
+- Novos lotes temáticos de repositórios cenográficos
+
+Quer contribuir com um repositório fake? Cria uma pasta em
+`fake-repos/` com dois arquivos curtos de código, adiciona uma linha
+em `config/fake-git.txt` no formato
+`nome|branch|dirty|hash|mensagem` e manda o pull request. Se a ideia
+for outra, abre uma issue.
+
+Se você abrir o DexSH e ficar olhando os painéis em vez de programar,
+ele funcionou.
+
