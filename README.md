@@ -29,6 +29,8 @@ gradiente neon e uma grade de painéis vivos ao redor do seu shell. A
 inspiração visual vem de interfaces sci-fi como o eDEX-UI, mas aqui tudo é
 texto, processo leve e script portátil.
 
+![DexSH em execução, visão geral dos painéis](docs/screenshot-1.png)
+
 ## [01] Para que serve
 
 - **Viver no terminal sem tela morta**: telemetria, repos e código fluindo
@@ -67,6 +69,8 @@ O layout atual, pensado pra shell ser o protagonista:
 ```
 
 Header com 14% da altura. Abaixo dele, esquerda com 26% da largura (SYSTEM 54%, GIT 46%), shell central com 40% e altura total, e direita com 34% (CODE STREAM 55%, CLOCK 45%).
+
+![DexSH em execução, detalhe do workspace](docs/screenshot-2.png)
 
 ## [03] Dependências
 
