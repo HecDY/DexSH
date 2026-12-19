@@ -197,10 +197,22 @@ dexsh/
 - **CLOCK sem tty-clock**: o widget mostra um relógio simples e avisa o
   comando de instalação
 
+### Atalhos de painel
+
+| Tecla | Painel |
+| --- | --- |
+| F1 | SYSTEM |
+| F2 | GIT |
+| F3 | SHELL |
+| F4 | CODE STREAM |
+| F5 | CLOCK |
+
+Alt+1 até Alt+5 faz o mesmo, caso o ambiente capture alguma tecla F.
+
 ## [10] Roadmap
 
 - [ ] Painel GIT universal, procurando repos em várias pastas comuns
-- [ ] Atalhos F1 a F5 para pular entre painéis
+- [x] Atalhos F1 a F5 pros painéis
 - [x] Prompt neon no shell central
 - [x] Bloco de rede com ping e tráfego no SYSTEM
 - [ ] Temas de cor alternáveis pela palette
