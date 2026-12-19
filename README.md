@@ -136,7 +136,7 @@ Desde a **v0.2**, o DexSH tem quatro temas de cor. O padrão continua sendo o **
 | `crimson` | Vermelho e rosa | Vermelho |
 
 | **Neon** | **Matrix** |
-| --- | --- |
+| :---: | :---: |
 | ![DexSH no tema neon](docs/tema-neon.png) | ![DexSH no tema matrix](docs/tema-matrix.png) |
 | **Amber** | **Crimson** |
 | ![DexSH no tema amber](docs/tema-amber.png) | ![DexSH no tema crimson](docs/tema-crimson.png) |
