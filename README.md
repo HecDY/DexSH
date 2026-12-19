@@ -108,6 +108,8 @@ chmod +x start.sh install.sh boot/*.sh widgets/*.sh
 ./start.sh
 ```
 
+Atalho: `bash rodar` ou `./rodar`, de qualquer pasta.
+
 Dica: maximize o terminal **antes** de rodar o `./start.sh`. A sessão nasce
 no tamanho atual da janela, e é isso que mantém as proporções dos painéis.
 

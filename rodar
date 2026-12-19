@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+dir="$(cd "$(dirname "$0")" && pwd)"
+if [ -x "$dir/start.sh" ]; then
+  cd "$dir" || exit 1
+else
+  cd "$HOME/dexsh" || exit 1
+fi
+exec ./start.sh
