@@ -110,7 +110,7 @@ chmod +x start.sh install.sh boot/*.sh widgets/*.sh
 
 Atalho: `bash rodar` ou `./rodar`, de qualquer pasta.
 
-Trocar o tema: `./tema matrix`, `./tema amber`, `./tema crimson` ou `./tema neon`. Sem argumento, `./tema` lista os temas com amostra de cor.
+Trocar o tema: `./tema matrix`. Os quatro temas estão na seção **[06] Temas de cor**.
 
 Dica: maximize o terminal **antes** de rodar o `./start.sh`. A sessão nasce
 no tamanho atual da janela, e é isso que mantém as proporções dos painéis.
@@ -124,7 +124,35 @@ no tamanho atual da janela, e é isso que mantém as proporções dos painéis.
 | Navegar entre painéis | `Ctrl+b` + setas, ou clique com o mouse |
 | Matar a sessão | `tmux -L dexsh kill-session -t dexsh` |
 
-## [06] Configuração
+## [06] Temas de cor
+
+Desde a **v0.2**, o DexSH tem quatro temas de cor. O padrão continua sendo o **neon**, a identidade original.
+
+| Tema | Cara | Relógio |
+| --- | --- | --- |
+| `neon` | Ciano e magenta, o DexSH clássico | Cinza |
+| `matrix` | Verde de terminal | Verde |
+| `amber` | Laranja de monitor antigo | Amarelo |
+| `crimson` | Vermelho e rosa | Vermelho |
+
+| **Neon** | **Matrix** |
+| --- | --- |
+| ![DexSH no tema neon](docs/tema-neon.png) | ![DexSH no tema matrix](docs/tema-matrix.png) |
+| **Amber** | **Crimson** |
+| ![DexSH no tema amber](docs/tema-amber.png) | ![DexSH no tema crimson](docs/tema-crimson.png) |
+
+Pra trocar:
+
+    ./tema
+    ./tema matrix
+
+Sem argumento, o `./tema` lista os temas com amostra de cor e marca o atual. Com nome, ele grava o `THEME` em `config/settings.sh`. Chamado de fora do DexSH, reinicia sozinho. Chamado de dentro, ele troca e pede pra sair com **Ctrl+b**, **d** e rodar `bash ~/dexsh/rodar`.
+
+Widgets, header, prompt, bordas do tmux, status bar e relógio seguem o tema escolhido. O relógio acompanha porque o `CLOCK_COLOR` vem como `auto` na configuração.
+
+Os labels do fastfetch e o syntax highlight do CODE STREAM mantêm as cores próprias das ferramentas.
+
+## [07] Configuração
 
 Tudo que você provavelmente quer mudar fica em `config/settings.sh`:
 
@@ -146,7 +174,7 @@ As cores neon ficam centralizadas em `config/palette.sh`, em RGB, e as
 │   ├── prompt.sh       # Prompt neon do shell central
 bordas e a barra de status do tmux em `config/tmux.conf`.
 
-## [07] O truque cenográfico
+## [08] O truque cenográfico
 
 Os códigos que rolam na tela não vêm dos seus repositórios. Eles moram em
 `fake-repos/`, uma coleção de projetos inventados como `kernel-neon`,
@@ -160,7 +188,7 @@ Para alimentar o cenário, basta jogar arquivos `.c`, `.h`, `.asm`, `.s` ou
 `.sh` dentro de `fake-repos/`. Criar uma pasta nova lá dentro cria um
 "repositório" novo no sorteio, sem tocar em nenhum script.
 
-## [08] Estrutura
+## [09] Estrutura
 
 ```text
 dexsh/
@@ -187,7 +215,7 @@ dexsh/
 └── fake-repos/         # Projetos inventados do CODE STREAM
 ```
 
-## [09] Problemas comuns
+## [10] Problemas comuns
 
 - **Painéis tortos ou espremidos**: mate a sessão, maximize o terminal e
   rode `./start.sh` de novo
@@ -212,7 +240,7 @@ dexsh/
 
 Alt+1 até Alt+5 faz o mesmo, caso o ambiente capture alguma tecla F.
 
-## [10] Roadmap
+## [11] Roadmap
 
 - [ ] Painel GIT universal, procurando repos em várias pastas comuns
 - [x] Atalhos F1 a F5 pros painéis
@@ -228,7 +256,7 @@ Alt+1 até Alt+5 faz o mesmo, caso o ambiente capture alguma tecla F.
 
 </div>
 
-## [11] Continuação
+## [12] Continuação
 
 O DexSH nasceu como cenário e virou workspace de verdade. A v0.1 entrega
 boot simulado, layout de três colunas com o shell no centro, telemetria
