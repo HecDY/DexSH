@@ -1,0 +1,9 @@
+# nome|branch|dirty|hash|mensagem do ultimo commit
+kernel-neon|main|3|a3f9c1e|fix: scheduler starvation on idle core
+vex-driver|feat/gpu|7|91bd204|feat: hardware rect fill via MMIO
+ghost-tty|feat/neon|4|e02a7d4|feat: dirty cell rendering
+nullshell|dev|1|77e0a5c|feat: pipe support in parser
+orbit-net|main|0|c41d8f0|fix: checksum overflow on big packets
+hexforge|exp/elf|12|5b6e913|wip: ELF section alignment
+cryptovault|main|0|8f3b6a1|audit: constant-time compare
+bootkit|hotfix/boot|2|d19c470|fix: stack setup before stage2 jump
