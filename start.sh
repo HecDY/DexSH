@@ -18,7 +18,7 @@ TMUX_CMD=(tmux -L dexsh -f "$ROOT/config/tmux.conf")
 
 header=$("${TMUX_CMD[@]}" new-session -d -s "$SESSION" -x "$(tput cols)" -y "$(tput lines)" -P -F "#{pane_id}" -c "$ROOT" "./widgets/header.sh")
 left=$("${TMUX_CMD[@]}" split-window -t "$header" -v -l 86% -P -F "#{pane_id}" -c "$ROOT" "./widgets/system.sh")
-center=$("${TMUX_CMD[@]}" split-window -t "$left" -h -l 74% -P -F "#{pane_id}" -c "$HOME")
+center=$("${TMUX_CMD[@]}" split-window -t "$left" -h -l 74% -P -F "#{pane_id}" -c "$HOME" "bash --rcfile '$ROOT/config/prompt.sh' -i")
 code=$("${TMUX_CMD[@]}" split-window -t "$center" -h -l 46% -P -F "#{pane_id}" -c "$ROOT" "./widgets/code-stream.sh")
 clock=$("${TMUX_CMD[@]}" split-window -t "$code" -v -l 45% -P -F "#{pane_id}" -c "$ROOT" "./widgets/clock.sh")
 gitpane=$("${TMUX_CMD[@]}" split-window -t "$left" -v -l 46% -P -F "#{pane_id}" -c "$ROOT" "./widgets/git-panel.sh")

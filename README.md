@@ -53,7 +53,7 @@ texto, processo leve e script portátil.
 | GIT | Repositórios reais e cenográficos descendo em loop | `widgets/git-panel.sh` |
 | CODE STREAM | Códigos cenográficos com branch e hash inventados | `widgets/code-stream.sh` |
 | CLOCK | Relógio digital grande com segundos | `widgets/clock.sh` |
-| SHELL | Seu terminal livre, no centro da ação | tmux |
+| SHELL | Shell central com prompt neon, git e exit code | `config/prompt.sh` |
 
 O layout atual, pensado pra shell ser o protagonista:
 
@@ -136,10 +136,11 @@ Tudo que você provavelmente quer mudar fica em `config/settings.sh`:
 | REFRESH_GIT | Segundos entre atualizações do GIT | `15` |
 | CLOCK_COLOR | Cor do relógio, de 0 a 7 | `7` |
 | FAKE_GIT | Completa o painel GIT com repos cenográficos | `1` |
-| MAX_GIT_REPOS | Total de repos na lista em loop do painel GIT | `19` |
+| MAX_GIT_REPOS | Total de repos na lista em loop do painel GIT | `23` |
 | GIT_SCROLL_DELAY | Segundos por linha da animação do painel GIT | `0.45` |
 
 As cores neon ficam centralizadas em `config/palette.sh`, em RGB, e as
+│   ├── prompt.sh       # Prompt neon do shell central
 bordas e a barra de status do tmux em `config/tmux.conf`.
 
 ## [07] O truque cenográfico
@@ -200,7 +201,7 @@ dexsh/
 
 - [ ] Painel GIT universal, procurando repos em várias pastas comuns
 - [ ] Atalhos F1 a F5 para pular entre painéis
-- [ ] Prompt neon próprio do shell do DexSH
+- [x] Prompt neon no shell central
 - [x] Bloco de rede com ping e tráfego no SYSTEM
 - [ ] Temas de cor alternáveis pela palette
 

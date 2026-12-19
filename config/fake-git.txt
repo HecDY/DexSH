@@ -13,3 +13,7 @@ minilibc|dev|8|f51a9c3|wip: coalescing free blocks
 packetforge|feat/ring|2|63d0be8|perf: lock-free SPSC ring buffer
 journalfs|main|0|aa17f04|fix: CRC check on journal replay
 rtos-core|feat/edf|4|2c98e61|feat: priority inheritance in mutex
+realmode-emu|feat/decode|6|d40b812|feat: ModRM decoding for MOV r/m
+opcode-lab|dev|11|71aa90c|wip: fuzzing undocumented opcodes
+bios-neon|feat/video|3|5e6d201|feat: mode 13h pixel plot
+paging-toy|main|0|c902f77|fix: TLB flush on CR3 reload
