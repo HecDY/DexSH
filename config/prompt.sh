@@ -1,16 +1,19 @@
-# Prompt neon do DexSH, carregado só no shell central
+# Prompt do DexSH, carregado só no shell central, cores do tema
 [ -f "$HOME/.bashrc" ] && source "$HOME/.bashrc"
+DEXSH_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+source "$DEXSH_ROOT/config/settings.sh"
+source "$DEXSH_ROOT/config/palette.sh"
 export DEXSH=1
 
 __dexsh_prompt() {
     local status=$?
-    local mag=$'\e[38;2;255;0;200m'
-    local cyan=$'\e[38;2;0;229;255m'
-    local green=$'\e[38;2;0;255;136m'
-    local yellow=$'\e[38;2;255;220;0m'
-    local red=$'\e[38;2;255;45;85m'
-    local dim=$'\e[38;2;110;110;140m'
-    local reset=$'\e[0m'
+    local mag="$(printf '%b' "$MAGENTA")"
+    local cyan="$(printf '%b' "$CYAN")"
+    local green="$(printf '%b' "$GREEN")"
+    local yellow="$(printf '%b' "$YELLOW")"
+    local red="$(printf '%b' "$RED")"
+    local dim="$(printf '%b' "$DIM")"
+    local reset="$(printf '%b' "$RESET")"
     local cwd="${PWD/#$HOME/\~}"
     local gitseg=""
     if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
@@ -35,4 +38,4 @@ elif [[ "$PROMPT_COMMAND" != *"__dexsh_prompt"* ]]; then
     PROMPT_COMMAND="__dexsh_prompt; $PROMPT_COMMAND"
 fi
 
-printf '\e[38;2;255;0;200m[ DEXSH SHELL ]\e[0m \e[38;2;110;110;140m// prompt neon ativo\e[0m\n'
+printf "${MAGENTA}[ DEXSH SHELL ]${RESET} ${DIM}// prompt ${THEME} ativo${RESET}\n"

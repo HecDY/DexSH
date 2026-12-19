@@ -110,6 +110,8 @@ chmod +x start.sh install.sh boot/*.sh widgets/*.sh
 
 Atalho: `bash rodar` ou `./rodar`, de qualquer pasta.
 
+Trocar o tema: `./tema matrix`, `./tema amber`, `./tema crimson` ou `./tema neon`. Sem argumento, `./tema` lista os temas com amostra de cor.
+
 Dica: maximize o terminal **antes** de rodar o `./start.sh`. A sessão nasce
 no tamanho atual da janela, e é isso que mantém as proporções dos painéis.
 
@@ -134,7 +136,8 @@ Tudo que você provavelmente quer mudar fica em `config/settings.sh`:
 | HEADER_TEXT | Texto do letreiro superior | `DexSH` |
 | REFRESH_SYSTEM | Segundos entre atualizações do SYSTEM | `12` |
 | REFRESH_GIT | Segundos entre atualizações do GIT | `15` |
-| CLOCK_COLOR | Cor do relógio, de 0 a 7 | `7` |
+| CLOCK_COLOR | Cor do relógio, de 0 a 7 ou auto pelo tema | `auto` |
+| THEME | Tema de cor: neon, matrix, amber ou crimson | `neon` |
 | FAKE_GIT | Completa o painel GIT com repos cenográficos | `1` |
 | MAX_GIT_REPOS | Total de repos na lista em loop do painel GIT | `23` |
 | GIT_SCROLL_DELAY | Segundos por linha da animação do painel GIT | `0.45` |
@@ -215,7 +218,7 @@ Alt+1 até Alt+5 faz o mesmo, caso o ambiente capture alguma tecla F.
 - [x] Atalhos F1 a F5 pros painéis
 - [x] Prompt neon no shell central
 - [x] Bloco de rede com ping e tráfego no SYSTEM
-- [ ] Temas de cor alternáveis pela palette
+- [x] Temas de cor: neon, matrix, amber e crimson
 
 ---
 

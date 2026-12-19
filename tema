@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+SETTINGS="$ROOT/config/settings.sh"
+source "$SETTINGS"
+current="${THEME:-neon}"
+
+list_themes() {
+    for t in neon matrix amber crimson; do
+        marker=" "
+        [ "$t" = "$current" ] && marker="*"
+        THEME="$t" ROOT="$ROOT" bash -c 'source "$ROOT/config/palette.sh"; printf "%s ${MAGENTA}${BOLD}%-8s${RESET} ${CYAN}info${RESET} ${GREEN}ok${RESET} ${YELLOW}dirty${RESET} ${RED}erro${RESET}\n" "$1" "$THEME"' _ "$marker"
+    done
+}
+
+if [ -z "${1:-}" ]; then
+    list_themes
+    echo
+    echo "uso: ./tema neon|matrix|amber|crimson"
+    exit 0
+fi
+
+case "$1" in
+    neon|matrix|amber|crimson) ;;
+    *)
+        echo "tema desconhecido: $1"
+        list_themes
+        exit 1
+        ;;
+esac
+
+if [ "$1" = "$current" ]; then
+    echo "ja esta no tema $1"
+    exit 0
+fi
+
+if grep -q '^THEME=' "$SETTINGS"; then
+    sed -i "s/^THEME=.*/THEME=$1/" "$SETTINGS"
+else
+    echo "THEME=$1" >> "$SETTINGS"
+fi
+echo "tema trocado: $current -> $1"
+
+if [ -n "${TMUX:-}" ]; then
+    echo "voce esta dentro do DexSH: sai com Ctrl+b, d e roda bash $ROOT/rodar"
+else
+    tmux -L dexsh kill-session -t dexsh 2>/dev/null || true
+    exec "$ROOT/start.sh"
+fi

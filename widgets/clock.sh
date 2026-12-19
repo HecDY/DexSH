@@ -2,6 +2,9 @@
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 source "$ROOT/config/settings.sh"
 source "$ROOT/config/palette.sh"
+if [ -z "${CLOCK_COLOR:-}" ] || [ "$CLOCK_COLOR" = "auto" ]; then
+  CLOCK_COLOR="$THEME_CLOCK"
+fi
 while true; do
   if command -v tty-clock >/dev/null; then
     tty-clock -s -c -b -x -C "$CLOCK_COLOR"
