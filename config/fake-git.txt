@@ -7,3 +7,9 @@ orbit-net|main|0|c41d8f0|fix: checksum overflow on big packets
 hexforge|exp/elf|12|5b6e913|wip: ELF section alignment
 cryptovault|main|0|8f3b6a1|audit: constant-time compare
 bootkit|hotfix/boot|2|d19c470|fix: stack setup before stage2 jump
+hyperion-vm|feat/vmx|5|b7e21a0|feat: VM exit dispatch table
+stage0|main|1|09c4d77|fix: GDT reload after mode switch
+minilibc|dev|8|f51a9c3|wip: coalescing free blocks
+packetforge|feat/ring|2|63d0be8|perf: lock-free SPSC ring buffer
+journalfs|main|0|aa17f04|fix: CRC check on journal replay
+rtos-core|feat/edf|4|2c98e61|feat: priority inheritance in mutex

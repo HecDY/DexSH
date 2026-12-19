@@ -134,7 +134,7 @@ Tudo que você provavelmente quer mudar fica em `config/settings.sh`:
 | REFRESH_GIT | Segundos entre atualizações do GIT | `15` |
 | CLOCK_COLOR | Cor do relógio, de 0 a 7 | `7` |
 | FAKE_GIT | Completa o painel GIT com repos cenográficos | `1` |
-| MAX_GIT_REPOS | Total de repos na lista em loop do painel GIT | `13` |
+| MAX_GIT_REPOS | Total de repos na lista em loop do painel GIT | `19` |
 | GIT_SCROLL_DELAY | Segundos por linha da animação do painel GIT | `0.45` |
 
 As cores neon ficam centralizadas em `config/palette.sh`, em RGB, e as
