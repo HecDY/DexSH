@@ -1,3 +1,16 @@
+# Edicao TempleOS: desvia pra paleta da edicao
+_dexsh_config_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+_dexsh_root="$(cd "$_dexsh_config_dir/.." && pwd)"
+if [ -z "${EDITION:-}" ] && [ -z "${THEME:-}" ] && [ -f "$_dexsh_config_dir/settings.sh" ]; then
+    source "$_dexsh_config_dir/settings.sh"
+fi
+if [ "${EDITION:-padrao}" = "templeos" ]; then
+    source "$_dexsh_root/editions/templeos/palette.sh"
+    unset _dexsh_config_dir _dexsh_root
+    return 0 2>/dev/null || exit 0
+fi
+unset _dexsh_config_dir _dexsh_root
+
 # Paleta do DexSH: os nomes sao papeis, os valores mudam com o tema
 RESET='\033[0m'
 BOLD='\033[1m'

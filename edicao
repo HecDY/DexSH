@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+SETTINGS="$ROOT/config/settings.sh"
+source "$SETTINGS"
+current="${EDITION:-padrao}"
+
+list_editions() {
+    for e in padrao templeos; do
+        marker=" "
+        [ "$e" = "$current" ] && marker="*"
+        printf '%s %s\n' "$marker" "$e"
+    done
+}
+
+if [ -z "${1:-}" ]; then
+    list_editions
+    echo
+    echo "uso: ./edicao padrao|templeos"
+    exit 0
+fi
+
+case "$1" in
+    padrao|templeos) ;;
+    *)
+        echo "edicao desconhecida: $1"
+        list_editions
+        exit 1
+        ;;
+esac
+
+if [ "$1" = "$current" ]; then
+    echo "ja esta na edicao $1"
+    exit 0
+fi
+
+if grep -q '^EDITION=' "$SETTINGS"; then
+    sed -i "s/^EDITION=.*/EDITION=$1/" "$SETTINGS"
+else
+    echo "EDITION=$1" >> "$SETTINGS"
+fi
+echo "edicao trocada: $current -> $1"
+
+if [ -n "${TMUX:-}" ]; then
+    echo "voce esta dentro do DexSH: sai com Ctrl+b, d e roda bash $ROOT/rodar"
+else
+    tmux -L dexsh kill-session -t dexsh 2>/dev/null || true
+    exec "$ROOT/start.sh"
+fi
