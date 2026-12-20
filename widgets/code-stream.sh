@@ -3,33 +3,47 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 source "$ROOT/config/settings.sh"
 source "$ROOT/config/palette.sh"
 source "$ROOT/lib/utils.sh"
+CODE_DIR="$ROOT/fake-repos"
+CODE_PATH_PREFIX="~/Documentos"
+CODE_BRANCHES=(main dev feature/neon-ui hotfix/irq experiment/mm)
+if [ "${EDITION:-padrao}" = "templeos" ]; then
+  CODE_DIR="$ROOT/editions/templeos/code"
+  CODE_PATH_PREFIX="Demo"
+  CODE_BRANCHES=(main dev feat/vga feat/sprites hotfix/boot)
+fi
 last=""
 while true; do
-  file="$(find "$ROOT/fake-repos" -type f \
-    \( -name '*.c' -o -name '*.h' -o -name '*.asm' -o -name '*.s' -o -name '*.sh' \) \
-    2>/dev/null | shuf -n 1)"
+  mapfile -t code_files < <(find "$CODE_DIR" -type f \
+    \( -name '*.c' -o -name '*.h' -o -name '*.asm' -o -name '*.s' -o -name '*.sh' -o -name '*.HC' -o -name '*.DD' \) \
+    2>/dev/null)
+  file=""
+  if [ "${#code_files[@]}" -gt 0 ]; then
+    file="${code_files[$RANDOM % ${#code_files[@]}]}"
+  fi
   if [ -z "$file" ]; then
     clear
     title "CODE STREAM"
-    printf "${RED}fake-repos/ vazia${RESET}\n"
+    printf "${RED}%s vazio${RESET}\n" "${CODE_DIR#$ROOT/}"
     sleep 5
     continue
   fi
-  [ "$file" = "$last" ] && continue
+  if [ "$file" = "$last" ] && [ "${#code_files[@]}" -gt 1 ]; then continue; fi
   last="$file"
-  rel="${file#$ROOT/fake-repos/}"
+  rel="${file#$CODE_DIR/}"
   repo="${rel%%/*}"
-  branches=(main dev feature/neon-ui hotfix/irq experiment/mm)
+  branches=("${CODE_BRANCHES[@]}")
   branch="${branches[$RANDOM % ${#branches[@]}]}"
   hash="$(printf '%04x%03x' "$RANDOM" $((RANDOM % 4096)))"
   clear
   title "CODE STREAM"
   printf "${GREEN}${BOLD}%s${RESET} ${CYAN}branch:%s${RESET} ${YELLOW}@%s${RESET}\n" "$repo" "$branch" "$hash"
-  printf "${DIM}~/Documentos/%s${RESET}\n\n" "$rel"
+  printf "${DIM}%s/%s${RESET}\n\n" "$CODE_PATH_PREFIX" "$rel"
+  BAT_LANG=()
+  case "$file" in *.HC|*.DD) BAT_LANG=(--language=c) ;; esac
   if command -v batcat >/dev/null; then
-    batcat --style=numbers --color=always --paging=never --theme=ansi "$file"
+    batcat --style=numbers --color=always --paging=never --theme=ansi "${BAT_LANG[@]}" "$file"
   elif command -v bat >/dev/null; then
-    bat --style=numbers --color=always --paging=never --theme=ansi "$file"
+    bat --style=numbers --color=always --paging=never --theme=ansi "${BAT_LANG[@]}" "$file"
   else
     cat -n "$file"
   fi | head -n 80 | while IFS= read -r line; do
