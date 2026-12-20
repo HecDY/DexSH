@@ -3,6 +3,9 @@ cd "$(dirname "$0")"
 ROOT="$PWD"
 source config/settings.sh
 source config/palette.sh
+if [ "${EDITION:-padrao}" = "templeos" ]; then
+  source "$ROOT/editions/templeos/labels.sh"
+fi
 
 if [ -n "$TMUX" ]; then
   echo "sai do tmux atual primeiro (Ctrl+b, depois d)"
@@ -30,7 +33,8 @@ gitpane=$("${TMUX_CMD[@]}" split-window -t "$left" -v -l 46% -P -F "#{pane_id}" 
 "${TMUX_CMD[@]}" select-pane -t "$code" -T "CODE"
 # Tema nas bordas e na status bar
 "${TMUX_CMD[@]}" set-option -g status-style "bg=${HEX_BG:-black},fg=$HEX_CYAN"
-"${TMUX_CMD[@]}" set-option -g status-left "#[fg=$HEX_MAGENTA,bold] DexSH "
+"${TMUX_CMD[@]}" set-option -g status-left "#[fg=${STATUS_LEFT_COLOR:-$HEX_MAGENTA},bold]${STATUS_LEFT:- DexSH }"
+"${TMUX_CMD[@]}" set-option -g status-left-length 30
 "${TMUX_CMD[@]}" set-option -g status-right "#[fg=$HEX_GREEN]%H:%M:%S #[fg=$HEX_CYAN]%d/%m/%Y "
 "${TMUX_CMD[@]}" set-option -g pane-border-format " #[fg=$HEX_CYAN]#{pane_title} "
 "${TMUX_CMD[@]}" set-option -g pane-border-style "fg=$TMUX_BORDER"
