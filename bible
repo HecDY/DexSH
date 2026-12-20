@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Bible.TXT.Z da edicao TempleOS, comando universal
+ROOT="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+BIBLE="$ROOT/editions/templeos/Doc/Bible.TXT.Z"
+if [ ! -f "$BIBLE" ]; then
+  echo "Bible.TXT.Z nao encontrada em $BIBLE" >&2
+  exit 1
+fi
+if [ $# -gt 0 ]; then
+  zcat "$BIBLE" | less -i +"/$*"
+else
+  zcat "$BIBLE" | less -i
+fi
