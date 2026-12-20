@@ -2,12 +2,21 @@
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 source "$ROOT/config/settings.sh"
 source "$ROOT/config/palette.sh"
+# SYSTEM_YELLOW: na TempleOS, vermelho do painel SYSTEM vira amarelo
+if [ "${EDITION:-padrao}" = "templeos" ]; then
+  MAGENTA='\033[38;2;204;153;0m'
+  RED='\033[38;2;204;153;0m'
+fi
 source "$ROOT/lib/utils.sh"
 while true; do
   clear
   title "SYSTEM // TELEMETRY"
+  FASTFETCH_COLOR=()
+  if [ "${EDITION:-padrao}" = "templeos" ]; then
+    FASTFETCH_COLOR=(--color-keys "38;2;204;153;0" --color-title "38;2;204;153;0" --percent-color-green "38;2;0;170;0" --percent-color-yellow "38;2;204;153;0" --percent-color-red "38;2;204;153;0")
+  fi
   if command -v fastfetch >/dev/null; then
-    fastfetch --logo none --structure Title:Separator:OS:Kernel:Uptime:CPU:Memory:Swap:Disk:LocalIp
+    fastfetch --logo none "${FASTFETCH_COLOR[@]}" --structure Title:Separator:OS:Kernel:Uptime:CPU:Memory:Swap:Disk:LocalIp
   else
     uname -sr; free -h; df -h /
   fi
