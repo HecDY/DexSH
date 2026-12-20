@@ -1,0 +1,24 @@
+# nome|branch|dirty|hash|mensagem do ultimo commit
+Games/CastleFrankenstein|main|3|a3f9c1e|fix: monster pathing in corridor
+Games/BlackDiamond|main|1|91bd204|feat: ski slope collision
+Games/BattleLines|dev|4|e02a7d4|wip: net play sync
+Games/BomberGolf|main|0|77e0a5c|fix: bomb arc gravity
+Games/FlapBat|feat/physics|2|c41d8f0|feat: wing flap impulse
+Games/Varoom|main|5|5b6e913|perf: track rasterizer
+Games/Talons|dev|7|8f3b6a1|wip: enemy flocking
+Games/Wenceslas|main|0|d19c470|fix: snow tile palette
+Apps/Titanium|feat/sprites|6|b7e21a0|feat: enemy wave table
+Apps/Psalmody|main|2|09c4d77|feat: hymn sequencer step
+Apps/AfterEgypt|main|9|f51a9c3|wip: comic panel trigger
+Adam/DolDoc|main|4|63d0be8|fix: FG color code parser
+Adam/Gr|feat/vga|3|aa17f04|feat: 640x480 plot clip
+Compiler/HolyC|main|8|2c98e61|fix: U0 return size
+Kernel/BlkDev|dev|5|d40b812|wip: ATA sector retry
+Kernel/Mem|main|0|71aa90c|audit: heap block coalesce
+Demo/Graphics|feat/dots|11|5e6d201|wip: NetOfDots rotation
+Doc/HolyC|main|1|c902f77|docs: string print example
+Games/BigGuns|main|2|4d5e6f7|feat: cannon recoil
+Games/ZoneOut|dev|6|8a9b0c1|fix: zone capture timer
+Games/RawHide|main|0|2f3e4d5|wip: hide spot markers
+Games/FlatTops|feat/physics|4|6c7b8a9|feat: flat top landing
+Apps/Logic|main|1|0e1f2a3|fix: truth table eval

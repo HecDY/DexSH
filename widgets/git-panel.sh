@@ -5,6 +5,14 @@ source "$ROOT/config/palette.sh"
 source "$ROOT/lib/utils.sh"
 MAX_GIT_REPOS="${MAX_GIT_REPOS:-13}"
 FAKE_GIT="${FAKE_GIT:-1}"
+FAKE_GIT_FILE="$ROOT/config/fake-git.txt"
+if [ "${EDITION:-padrao}" = "templeos" ] && [ -f "$ROOT/editions/templeos/fake-git.txt" ]; then
+  FAKE_GIT_FILE="$ROOT/editions/templeos/fake-git.txt"
+fi
+REAL_GIT=1
+if [ "${EDITION:-padrao}" = "templeos" ]; then
+  REAL_GIT=0
+fi
 GIT_SCROLL_DELAY="${GIT_SCROLL_DELAY:-0.45}"
 lines=()
 offset=0
@@ -19,21 +27,23 @@ add_repo() {
 collect() {
   lines=()
   local count=0
-  while read -r gitdir; do
-    local repo name branch dirty last
-    repo="$(dirname "$gitdir")"
-    name="$(basename "$repo")"
-    branch="$(git -C "$repo" branch --show-current 2>/dev/null)"
-    dirty="$(git -C "$repo" status --porcelain 2>/dev/null | wc -l)"
-    last="$(git -C "$repo" log -1 --pretty=format:'%h %s' 2>/dev/null | cut -c1-40)"
-    add_repo "$name" "$branch" "$dirty" "$last"
-    count=$((count + 1))
-  done < <(find "$REPOS_DIR" -maxdepth 4 -name .git -type d 2>/dev/null | head -n "$MAX_GIT_REPOS")
-  if [ "$FAKE_GIT" = 1 ] && [ "$count" -lt "$MAX_GIT_REPOS" ] && [ -f "$ROOT/config/fake-git.txt" ]; then
+    if [ "$REAL_GIT" = 1 ]; then
+    while read -r gitdir; do
+      local repo name branch dirty last
+      repo="$(dirname "$gitdir")"
+      name="$(basename "$repo")"
+      branch="$(git -C "$repo" branch --show-current 2>/dev/null)"
+      dirty="$(git -C "$repo" status --porcelain 2>/dev/null | wc -l)"
+      last="$(git -C "$repo" log -1 --pretty=format:'%h %s' 2>/dev/null | cut -c1-40)"
+      add_repo "$name" "$branch" "$dirty" "$last"
+      count=$((count + 1))
+    done < <(find "$REPOS_DIR" -maxdepth 4 -name .git -type d 2>/dev/null | head -n "$MAX_GIT_REPOS")
+    fi
+  if [ "$FAKE_GIT" = 1 ] && [ "$count" -lt "$MAX_GIT_REPOS" ] && [ -f "$FAKE_GIT_FILE" ]; then
     local needed=$((MAX_GIT_REPOS - count))
     while IFS='|' read -r name branch dirty hash msg; do
       add_repo "$name" "$branch" "$dirty" "$hash $msg"
-    done < <(grep -Ev '^(#|$)' "$ROOT/config/fake-git.txt" | head -n "$needed")
+    done < <(grep -Ev '^(#|$)' "$FAKE_GIT_FILE" | head -n "$needed")
   fi
   if [ "${#lines[@]}" = 0 ]; then
     local msg
