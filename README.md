@@ -85,6 +85,8 @@ Header com 14% da altura. Abaixo dele, esquerda com 26% da largura (SYSTEM 54%, 
 | tty-clock | Relógio do painel CLOCK | Sim |
 | iproute2 + iputils-ping | IP, gateway e ping do bloco NET | Sim |
 | fastfetch | Telemetria do painel SYSTEM | Não, sem ele usa `uname`, `free` e `df` |
+| python3 | Colorizador HolyC da TempleOS Edition | Sim, na edição |
+| less + gzip | Leitura da `Bible.TXT.Z` pelo comando `bible` | Sim, já vem no sistema |
 | Nerd Font | Ícones e visual do terminal | Recomendado |
 
 Instalação manual no Debian ou Ubuntu:
@@ -152,7 +154,69 @@ Widgets, header, prompt, bordas do tmux, status bar e relógio seguem o tema esc
 
 Os labels do fastfetch e o syntax highlight do CODE STREAM mantêm as cores próprias das ferramentas.
 
-## [07] Configuração
+## [07] TempleOS Edition
+
+Desde a **v0.3**, o DexSH tem uma edição inteira inspirada no TempleOS: página branca, paleta de 16 cores VGA, azul, vermelho e dourado no lugar do neon. Não é um tema de cor, é outro sistema morando no mesmo repo.
+
+Pra trocar:
+
+    ./edicao
+    ./edicao templeos
+    ./edicao padrao
+
+Sem argumento, o `./edicao` lista as edições e marca a atual. Com nome, grava o `EDITION` em `config/settings.sh`. Chamado de fora do DexSH, reinicia sozinho. Chamado de dentro, pede pra sair com **Ctrl+b**, **d** e rodar `bash ~/dexsh/rodar`.
+
+O que muda na edição:
+
+- **Boot seco**: sai a cascata de logs neon, entra `TempleOS V5.03`, `640x480 16 colors` e o carregamento de Adam, Compiler, Kernel e HolyC em preto e azul no branco
+- **Header e status**: letreiro `DexSH // Temple` em figlet dourado
+- **SYSTEM dourado**: labels, títulos e telemetria em dourado legível no branco
+- **Prompt `C:/Home >`**: seu `~` vira `C:/Home`, então `~/dexsh` vira `C:/Home/dexsh`, mantendo segmento git e código de erro quando um comando falha
+- **GIT cenográfico puro**: sem repos reais, só o elenco do TempleOS descendo em loop, `Games/CastleFrankenstein`, `Apps/Titanium`, `Kernel/BlkDev`, `Adam/DolDoc`
+- **CODE STREAM em HolyC**: arquivos `.HC` dos jogos do TempleOS com colorizador próprio em `editions/templeos/holyc-color.py`
+- **Relógio azul**, no espírito da paleta
+
+### Bible.TXT.Z
+
+A edição traz a Bíblia King James completa em `editions/templeos/Doc/Bible.TXT.Z`, comprimida de verdade pra o `zcat` ler sem erro. O `install.sh` cria o comando universal `bible` em `~/.local/bin`, então funciona em qualquer terminal, dentro ou fora do DexSH:
+
+    bible
+    bible "Jesus wept"
+    bible "The LORD is my shepherd"
+
+Sem argumento abre no índice dos livros. Com uma frase, abre já posicionado nela. Por baixo é o `less`, então as teclas são as dele:
+
+| Tecla | Ação |
+| --- | --- |
+| `j` / `k` ou setas | Desce e sobe uma linha |
+| `Espaço` / `b` | Próxima página e página anterior |
+| `d` / `u` | Meia página pra frente e pra trás |
+| `g` / `G` | Começo e fim do arquivo |
+| `/texto` + Enter | Busca, `n` próxima ocorrência, `N` anterior |
+| `ma` e `'a` | Marca a posição e volta pra marca |
+| `=` | Mostra linha e porcentagem |
+| `q` | Sai |
+
+Nome de livro sozinho cai primeiro no índice, aperta `n` pra cair no livro. Título completo funciona melhor, tipo `/The Book of Psalms`. O texto é a King James Version em domínio público, a partir da edição do Project Gutenberg.
+
+### Dependências da edição
+
+Quase tudo é o mesmo do DexSH padrão, com duas trocas: a edição dispensa `lolcat`, porque o boot não tem gradiente, e dispensa `bat`, porque o HolyC tem colorizador próprio. Em compensação pede `python3` pro colorizador e `less` + `gzip` pra Bíblia, que já vêm na base do Debian.
+
+| Pacote | Para que serve na edição | Obrigatório |
+| --- | --- | --- |
+| bash + tmux | Scripts e painéis | Sim |
+| figlet | Letreiro `DexSH // Temple` e logo do boot | Recomendado, sem ele cai pra texto puro |
+| git | Segmento git do prompt `C:/Home >` | Sim |
+| tty-clock | Relógio azul do painel CLOCK | Sim |
+| iproute2 + iputils-ping | Bloco NET do SYSTEM | Sim |
+| python3 | Colorizador HolyC do CODE STREAM | Sim |
+| less + gzip | Leitura da `Bible.TXT.Z` | Sim, já vem no sistema |
+| fastfetch | Telemetria do SYSTEM | Não, sem ele usa `uname`, `free` e `df` |
+
+O `./install.sh` instala o conjunto completo das duas edições e cria o comando `bible`.
+
+## [08] Configuração
 
 Tudo que você provavelmente quer mudar fica em `config/settings.sh`:
 
@@ -166,6 +230,7 @@ Tudo que você provavelmente quer mudar fica em `config/settings.sh`:
 | REFRESH_GIT | Segundos entre atualizações do GIT | `15` |
 | CLOCK_COLOR | Cor do relógio, de 0 a 7 ou auto pelo tema | `auto` |
 | THEME | Tema de cor: neon, matrix, amber ou crimson | `neon` |
+| EDITION | Edição: padrao ou templeos | `padrao` |
 | FAKE_GIT | Completa o painel GIT com repos cenográficos | `1` |
 | MAX_GIT_REPOS | Total de repos na lista em loop do painel GIT | `23` |
 | GIT_SCROLL_DELAY | Segundos por linha da animação do painel GIT | `0.45` |
@@ -174,7 +239,7 @@ As cores neon ficam centralizadas em `config/palette.sh`, em RGB, e as
 │   ├── prompt.sh       # Prompt neon do shell central
 bordas e a barra de status do tmux em `config/tmux.conf`.
 
-## [08] O truque cenográfico
+## [09] O truque cenográfico
 
 Os códigos que rolam na tela não vêm dos seus repositórios. Eles moram em
 `fake-repos/`, uma coleção de projetos inventados como `kernel-neon`,
@@ -188,12 +253,16 @@ Para alimentar o cenário, basta jogar arquivos `.c`, `.h`, `.asm`, `.s` ou
 `.sh` dentro de `fake-repos/`. Criar uma pasta nova lá dentro cria um
 "repositório" novo no sorteio, sem tocar em nenhum script.
 
-## [09] Estrutura
+## [10] Estrutura
 
 ```text
 dexsh/
 ├── start.sh            # Orquestrador: boot, intro e montagem do tmux
 ├── install.sh          # Instala as dependências via apt
+├── rodar               # Atalho pra subir o DexSH de qualquer pasta
+├── tema                # Troca o tema de cor
+├── edicao              # Troca a edição, padrao ou templeos
+├── bible               # Abre a Bible.TXT.Z da TempleOS Edition
 ├── assets/
 │   └── logo.txt        # Moldura ASCII da abertura
 ├── config/
@@ -212,10 +281,12 @@ dexsh/
 │   ├── git-panel.sh    # Seus repositórios reais
 │   ├── code-stream.sh  # O cenário de código
 │   └── clock.sh        # Relógio digital tty-clock
+├── editions/
+│   └── templeos/       # TempleOS Edition: paleta, labels, HolyC e Doc/Bible.TXT.Z
 └── fake-repos/         # Projetos inventados do CODE STREAM
 ```
 
-## [10] Problemas comuns
+## [11] Problemas comuns
 
 - **Painéis tortos ou espremidos**: mate a sessão, maximize o terminal e
   rode `./start.sh` de novo
@@ -240,13 +311,14 @@ dexsh/
 
 Alt+1 até Alt+5 faz o mesmo, caso o ambiente capture alguma tecla F.
 
-## [11] Roadmap
+## [12] Roadmap
 
 - [ ] Painel GIT universal, procurando repos em várias pastas comuns
 - [x] Atalhos F1 a F5 pros painéis
 - [x] Prompt neon no shell central
 - [x] Bloco de rede com ping e tráfego no SYSTEM
 - [x] Temas de cor: neon, matrix, amber e crimson
+- [x] TempleOS Edition com HolyC e Bible.TXT.Z
 
 ---
 
@@ -256,7 +328,7 @@ Alt+1 até Alt+5 faz o mesmo, caso o ambiente capture alguma tecla F.
 
 </div>
 
-## [12] Continuação
+## [13] Continuação
 
 O DexSH nasceu como cenário e virou workspace de verdade. A v0.1 entrega
 boot simulado, layout de três colunas com o shell no centro, telemetria
