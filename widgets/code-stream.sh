@@ -40,7 +40,9 @@ while true; do
   printf "${DIM}%s/%s${RESET}\n\n" "$CODE_PATH_PREFIX" "$rel"
   BAT_LANG=()
   case "$file" in *.HC|*.DD) BAT_LANG=(--language=c) ;; esac
-  if command -v batcat >/dev/null; then
+  if [ "${EDITION:-padrao}" = "templeos" ]; then
+    python3 "$ROOT/editions/templeos/holyc-color.py" "$file"
+  elif command -v batcat >/dev/null; then
     batcat --style=numbers --color=always --paging=never --theme=ansi "${BAT_LANG[@]}" "$file"
   elif command -v bat >/dev/null; then
     bat --style=numbers --color=always --paging=never --theme=ansi "${BAT_LANG[@]}" "$file"
