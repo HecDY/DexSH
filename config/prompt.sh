@@ -29,6 +29,21 @@ __dexsh_prompt() {
         arrow=$red
         statusseg="\[${red}\][${status}]\[${reset}\] "
     fi
+    if [ "${EDITION:-padrao}" = "templeos" ]; then
+        local gold="$(printf '\033[38;2;204;153;0m')"
+        local tpath
+        case "$PWD" in
+            "$HOME") tpath="C:/Home" ;;
+            "$HOME"/*) tpath="C:/Home/${PWD#$HOME/}" ;;
+            *) tpath="C:$PWD" ;;
+        esac
+        local tgit=""
+        if [ -n "$gitseg" ]; then
+            tgit=" \[${yellow}\][${branch} *${dirty}]\[${reset}\]"
+        fi
+        PS1="\[${cyan}\]${tpath}\[${reset}\]${tgit} ${statusseg}\[${gold}\]>\[${reset}\] "
+        return
+    fi
     PS1="\[${dim}\]┌─\[${reset}\]\[${mag}\][\u@\h]\[${reset}\]─\[${cyan}\][${cwd}]\[${reset}\]${gitseg}\n\[${dim}\]└─\[${reset}\]${statusseg}\[${arrow}\]❯\[${reset}\] "
 }
 
@@ -38,4 +53,8 @@ elif [[ "$PROMPT_COMMAND" != *"__dexsh_prompt"* ]]; then
     PROMPT_COMMAND="__dexsh_prompt; $PROMPT_COMMAND"
 fi
 
-printf "${MAGENTA}[ DEXSH SHELL ]${RESET} ${DIM}// prompt ${THEME} ativo${RESET}\n"
+if [ "${EDITION:-padrao}" = "templeos" ]; then
+    printf "\033[38;2;204;153;0m[ DEXSH SHELL ]${RESET} ${DIM}// TempleOS Edition${RESET}\n"
+else
+    printf "${MAGENTA}[ DEXSH SHELL ]${RESET} ${DIM}// prompt ${THEME} ativo${RESET}\n"
+fi
