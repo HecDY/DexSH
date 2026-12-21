@@ -16,7 +16,7 @@
 ![Shell](https://img.shields.io/badge/shell-bash-00FF78?style=flat-square&labelColor=0A0C0E)
 ![tmux](https://img.shields.io/badge/panels-tmux-00FFFF?style=flat-square&labelColor=0A0C0E)
 ![Debian](https://img.shields.io/badge/feito_no-Debian-FF00FF?style=flat-square&labelColor=0A0C0E)
-![Status](https://img.shields.io/badge/status-v0.1_experimental-FFDC00?style=flat-square&labelColor=0A0C0E)
+![Status](https://img.shields.io/badge/status-v0.3_TempleOS_Edition-CC9900?style=flat-square&labelColor=0A0C0E)
 
 </div>
 
