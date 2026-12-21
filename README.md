@@ -125,6 +125,8 @@ no tamanho atual da janela, e é isso que mantém as proporções dos painéis.
 | Voltar para a sessão | `tmux -L dexsh attach -t dexsh` |
 | Navegar entre painéis | `Ctrl+b` + setas, ou clique com o mouse |
 | Matar a sessão | `tmux -L dexsh kill-session -t dexsh` |
+| Abrir a Bible.TXT.Z | `F7` ou `Alt+7`, `q` fecha o popup |
+| Sortear um versículo no Oracle | `F8` ou `Alt+8`, Enter sorteia outro, `q` fecha |
 
 ## [06] Temas de cor
 
@@ -158,6 +160,8 @@ Os labels do fastfetch e o syntax highlight do CODE STREAM mantêm as cores pró
 
 Desde a **v0.3**, o DexSH tem uma edição inteira inspirada no TempleOS: página branca, paleta de 16 cores VGA, azul, vermelho e dourado no lugar do neon. Não é um tema de cor, é outro sistema morando no mesmo repo.
 
+![DexSH na TempleOS Edition, página branca com header dourado](docs/templeos.png)
+
 Pra trocar:
 
     ./edicao
@@ -176,6 +180,8 @@ O que muda na edição:
 - **CODE STREAM em HolyC**: arquivos `.HC` dos jogos do TempleOS com colorizador próprio em `editions/templeos/holyc-color.py`
 - **Relógio azul**, no espírito da paleta
 
+![Boot seco da TempleOS Edition](docs/templeos-boot.png)
+
 ### Bible.TXT.Z
 
 A edição traz a Bíblia King James completa em `editions/templeos/Doc/Bible.TXT.Z`, comprimida de verdade pra o `zcat` ler sem erro. O `install.sh` cria o comando universal `bible` em `~/.local/bin`, então funciona em qualquer terminal, dentro ou fora do DexSH:
@@ -184,7 +190,9 @@ A edição traz a Bíblia King James completa em `editions/templeos/Doc/Bible.TX
     bible "Jesus wept"
     bible "The LORD is my shepherd"
 
-Sem argumento abre no índice dos livros. Com uma frase, abre já posicionado nela. Por baixo é o `less`, então as teclas são as dele:
+![Bible.TXT.Z aberta no shell central](docs/templeos-bible.png)
+
+Dentro do DexSH, `F7` ou `Alt+7` abre a Bíblia num popup por cima dos painéis, e `q` fecha voltando pra onde você estava. Sem argumento abre no índice dos livros. Com uma frase, abre já posicionado nela. Por baixo é o `less`, então as teclas são as dele:
 
 | Tecla | Ação |
 | --- | --- |
@@ -198,6 +206,10 @@ Sem argumento abre no índice dos livros. Com uma frase, abre já posicionado ne
 | `q` | Sai |
 
 Nome de livro sozinho cai primeiro no índice, aperta `n` pra cair no livro. Título completo funciona melhor, tipo `/The Book of Psalms`. O texto é a King James Version em domínio público, a partir da edição do Project Gutenberg.
+
+E tem o **Oracle**, o easter egg clássico: o comando `oracle` sorteia um versículo inteiro dos 31.102 da Bíblia, e dentro do DexSH o `F8` ou `Alt+8` abre o sorteio num popup, Enter sorteia outro e `q` fecha. É um script de poucos KB que só roda quando chamado, sem painel e sem dependência nova.
+
+![Versículo sorteado no popup branco](docs/templeos-versiculo.png)
 
 ### Dependências da edição
 
@@ -263,6 +275,7 @@ dexsh/
 ├── tema                # Troca o tema de cor
 ├── edicao              # Troca a edição, padrao ou templeos
 ├── bible               # Abre a Bible.TXT.Z da TempleOS Edition
+├── oracle              # Sorteia um versículo da Bible.TXT.Z
 ├── assets/
 │   └── logo.txt        # Moldura ASCII da abertura
 ├── config/
